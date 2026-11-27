@@ -32,3 +32,33 @@ yarn-error.log*
 
 # vercel
 .vercel
+.env
+*.tsbuildinfo
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+
+# ---------------------------------------------------------------
+# CV (LaTeX)
+# Keep only the sources needed to rebuild: cv/latex/cv.tex,
+# cv/latex/photo.jpg, cv/latex/portfolio-qr.png.
+# The published PDF lives in public/Souhail_Housni_CV.pdf.
+# ---------------------------------------------------------------
+/cv/*
+!/cv/latex/
+/cv/latex/*
+!/cv/latex/cv.tex
+!/cv/latex/photo.jpg
+!/cv/latex/portfolio-qr.png
+
+# LaTeX build artifacts (anywhere)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv

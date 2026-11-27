@@ -2,6 +2,7 @@ import {
   Box,
   Button,
   Container,
+  HStack,
   Heading,
   Icon,
   Link,
@@ -9,6 +10,7 @@ import {
   Text,
   useBreakpointValue,
   useColorMode,
+  useDisclosure,
 } from '@chakra-ui/react'
 import {
   fadeInUp,
@@ -19,7 +21,13 @@ import {
 } from 'config/animations'
 import { SocialMedias } from 'config/sidebar'
 import { motion } from 'framer-motion'
+import dynamic from 'next/dynamic'
+import { FiFileText } from 'react-icons/fi'
+import { RESUME_URL } from 'components/Misc/ResumeModal'
 import styles from './styles.module.css'
+
+const ResumeModal = dynamic(() => import('components/Misc/ResumeModal'))
+
 const Sidebar = () => {
   const { colorMode } = useColorMode()
   const display = useBreakpointValue({ base: 'none', lg: 'block' })
@@ -29,6 +37,9 @@ const Sidebar = () => {
   const MotionStack = motion(Stack)
   const MotionButton = motion(Button)
   const MotionBox = motion(Box)
+  const { isOpen, onOpen, onClose } = useDisclosure()
+  // Mobile browsers render embedded PDFs poorly: open the file directly there
+  const isMobile = useBreakpointValue({ base: true, md: false })
 
   return (
     <MotionBox
@@ -106,23 +117,42 @@ const Sidebar = () => {
             Passionate about industrial digitization and exploring emerging technologies.
             Determined to tackle challenges and shape the future of Industry 4.0.
           </MotionText>
-          <MotionButton
-            size="lg"
-            variant="outline"
-            borderWidth="1px"
-            borderRadius="0"
-            fontWeight="normal"
-            fontSize="sm"
-            width="120px"
-            variants={simpleOpacity}
-            as={'a'}
-            href="mailto:housni@housni.tech"
-            target="_blank"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-          >
-            Get in touch!
-          </MotionButton> 
+          <HStack spacing={4}>
+            <MotionButton
+              size="lg"
+              variant="outline"
+              borderWidth="1px"
+              borderRadius="0"
+              fontWeight="normal"
+              fontSize="sm"
+              width="120px"
+              variants={simpleOpacity}
+              as={'a'}
+              href="mailto:housni@housni.tech"
+              target="_blank"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+            >
+              Get in touch!
+            </MotionButton>
+            <MotionButton
+              size="lg"
+              variant="ghost"
+              borderRadius="0"
+              fontWeight="normal"
+              fontSize="sm"
+              leftIcon={<FiFileText />}
+              variants={simpleOpacity}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              {...(isMobile
+                ? { as: 'a', href: RESUME_URL, target: '_blank', rel: 'noreferrer' }
+                : { onClick: onOpen })}
+            >
+              View my CV
+            </MotionButton>
+          </HStack>
+          <ResumeModal isOpen={isOpen} onClose={onClose} />
 
           <MotionBox d="flex" variants={simpleOpacity}>
             {SocialMedias.map((socMedia) => (

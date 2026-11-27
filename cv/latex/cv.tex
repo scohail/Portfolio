@@ -1,0 +1,238 @@
+% =====================================================================
+%  CV — Souhail HOUSNI
+%  Compile :  pdflatex cv.tex   (ou: latexmk -pdf cv.tex / Overleaf)
+%  Fichiers requis dans le même dossier : photo.jpg, portfolio-qr.png
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Encodage & langue ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}          % police sans-serif moderne
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,left=1.1cm,right=1.1cm,top=0cm,bottom=0.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---------- Couleurs ----------
+\definecolor{primary}{HTML}{14213D}   % bleu nuit (en-tête)
+\definecolor{accent}{HTML}{0E7C86}    % sarcelle (titres, puces)
+\definecolor{body}{HTML}{2B2D42}      % texte
+\definecolor{muted}{HTML}{6C757D}     % dates, lieux
+\definecolor{chipbg}{HTML}{E6F2F3}    % fond des badges
+\color{body}
+
+\hypersetup{
+  pdftitle={CV - Souhail HOUSNI},
+  pdfauthor={Souhail HOUSNI},
+  pdfsubject={Curriculum Vitae},
+  pdfkeywords={Ingénieur, Data Science, IA, Jumeau numérique, Fonderie}
+}
+
+% ---------- Commandes ----------
+% Titre de section : icône + titre + filet
+\newcommand{\cvsection}[2]{%
+  \vspace{7pt}%
+  {\color{accent}\large #1}\hspace{6pt}%
+  {\color{primary}\large\bfseries\scshape #2}\hspace{6pt}%
+  {\color{accent!40}\leaders\hrule height 0.8pt\hfill\kern0pt}\par
+  \vspace{4pt}}
+
+% Entrée d'expérience : {Poste}{Dates}{Organisation}{Lieu}
+\newcommand{\cventry}[4]{%
+  {\bfseries\color{primary}#1}\hfill{\small\color{muted}\faCalendar[regular]\,#2}\par
+  {\color{accent}\bfseries\small #3}\hfill{\small\color{muted}\faMapMarker*\,#4}\par
+  \vspace{1pt}}
+
+% Liste à puces compacte
+\newenvironment{cvitems}{%
+  \begin{itemize}[leftmargin=12pt,itemsep=1pt,topsep=2pt,parsep=0pt,
+    label={\color{accent}\scriptsize\faCaretRight}]\small}
+  {\end{itemize}\vspace{4pt}}
+
+% Badge de compétence
+\newcommand{\chip}[1]{%
+  \tikz[baseline=(c.base)]\node[fill=chipbg,text=primary,rounded corners=3pt,
+    inner xsep=4pt,inner ysep=2pt,font=\footnotesize](c){\strut #1};\hspace{1pt}\allowbreak}
+
+% Ligne de contact dans l'en-tête
+\newcommand{\contact}[2]{{\color{accent!60!white}#1}\,\,#2}
+
+% Sous-titre de la barre latérale
+\newcommand{\sidehead}[1]{{\small\bfseries\color{primary}#1}\par\vspace{3pt}}
+
+% Langue + niveau (points)
+\newcommand{\lang}[2]{%
+  {\small #1}\hfill
+  \foreach \i in {1,...,5}{%
+    \ifnum\i>#2\relax{\color{accent!20}\faCircle}\else{\color{accent}\faCircle}\fi\,}\par}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------- EN-TÊTE --------------------------------
+\noindent\makebox[\textwidth][c]{%
+\begin{tikzpicture}
+  % bandeau
+  \fill[primary] (0,0) rectangle (\paperwidth,4.9cm);
+  \fill[accent]  (0,0) rectangle (\paperwidth,0.12cm);
+
+  % photo circulaire
+  \begin{scope}
+    \clip (2.35cm,2.5cm) circle (1.55cm);
+    \node at (2.35cm,2.5cm) {\includegraphics[width=3.1cm]{photo.jpg}};
+  \end{scope}
+  \draw[accent,line width=2pt] (2.35cm,2.5cm) circle (1.55cm);
+
+  % nom, titre, accroche, contacts
+  \node[anchor=north west,text=white,text width=12.3cm,align=left] at (4.4cm,4.45cm) {%
+    {\fontsize{25}{28}\selectfont\bfseries Souhail \textcolor{accent!70!white}{HOUSNI}}\\[3pt]
+    {\large\color{white!85!primary} Ingénieur Arts et Métiers \textbullet{} Doctorant\,|\,IA \& Jumeau Numérique}\\[5pt]
+    {\footnotesize\color{white!78!primary}
+      Ingénieur dynamique et motivé, déterminé à relever les défis qui façonneront
+      l'industrie de demain. Passionné par la digitalisation industrielle, le
+      \emph{machine learning} et l'exploration des nouvelles technologies.}\\[6pt]
+    {\footnotesize\color{white}
+      \contact{\faPhone}{+212\,7\,07\,96\,68\,61}\quad
+      \contact{\faEnvelope}{\href{mailto:housnisouhail66@gmail.com}{housnisouhail66@gmail.com}}\quad
+      \contact{\faMapMarker*}{Aix-en-Provence, France}\\[2pt]
+      \contact{\faLinkedin}{\href{https://linkedin.com/in/souhail-housni-01aa7b272}{in/souhail-housni}}\quad
+      \contact{\faGithub}{\href{https://github.com/scohail}{github.com/scohail}}\quad
+      \contact{\faGlobe}{\href{https://souhailhousni.me}{souhailhousni.me}}}
+  };
+
+  % QR code portfolio
+  \node[fill=white,rounded corners=4pt,inner sep=3pt] (qr) at ($(\paperwidth,0)+(-1.75cm,2.7cm)$)
+    {\href{https://souhailhousni.me}{\includegraphics[width=2.2cm]{portfolio-qr.png}}};
+  \node[text=white,font=\scriptsize\bfseries,anchor=north] at ($(qr.south)+(0,-2pt)$)
+    {\faQrcode\ Portfolio};
+\end{tikzpicture}}
+
+\vspace{2pt}
+
+% ---------------------------- CORPS ----------------------------------
+\begin{minipage}[t]{0.645\textwidth}
+\raggedright
+
+% ---- Expériences ----
+\cvsection{\faBriefcase}{Expériences professionnelles}
+
+\cventry{Doctorant}{Oct. 2025 – Aujourd'hui}{AMVALOR · Arts et Métiers}{Aix-en-Provence, France}
+\begin{cvitems}
+  \item Pilotage du projet de recherche \emph{« Rapid Reverse Engineering and Digital
+        Remanufacturing of Casting Parts »}.
+\end{cvitems}
+
+\cventry{Ingénieur ML \& Data-Driven — Stage PFE}{Fév. 2025 – Juil. 2025}{Arts et Métiers · Laboratoire MSMP (EA7350)}{Aix-en-Provence, France}
+\begin{cvitems}
+  \item Conception d'une \textbf{architecture de données} complète (génération, collecte,
+        prétraitement, entraînement, validation, test) alimentant la représentation
+        virtuelle d'une plateforme de \textbf{fonderie basse pression}.
+  \item Développement d'un \textbf{méta-modèle thermo-hydraulique} prédisant le
+        comportement du métal liquide en phases de remplissage et de solidification.
+  \item Intégration et couplage du méta-modèle au \textbf{jumeau numérique} de la plateforme.
+  \item Simulation numérique \textbf{multiphysique} (ProCast) et analyse des phénomènes couplés ;
+        interface de test et de validation des modèles ML.
+\end{cvitems}
+
+\cventry{Ingénieur Industriel — Stage}{Août 2024 – Sept. 2024}{Tanger Med Port Authority (TMPA)}{Tanger, Maroc}
+\begin{cvitems}
+  \item Conception d'un système de \textbf{détection de fraude} sur les flux TIR par
+        \textbf{vision par ordinateur} (modèles open-source).
+  \item Automatisation de l'identification des marques et plaques d'immatriculation par \textbf{OCR}.
+  \item Détection de remorques et interface de supervision des camions en temps réel.
+\end{cvitems}
+
+\cventry{Ingénieur Digitalisation — Stage}{Juin 2024 – Août 2024}{DATATIKA}{Tanger, Maroc}
+\begin{cvitems}
+  \item Mise en œuvre d'une architecture \textbf{RAG} pour un cas d'usage industriel
+        à base de \textbf{LLM open-source}.
+  \item Développement d'un modèle ML de \textbf{prévision du prix} d'un produit à partir
+        de l'historique des ventes.
+\end{cvitems}
+
+\cventry{Stage d'observation industrielle}{Juil. 2023 – Août 2023}{TE Connectivity}{Tanger, Maroc}
+\begin{cvitems}
+  \item Découverte du secteur automobile : câblage, assemblage, injection plastique.
+  \item Optimisation d'une ligne de production par la démarche \textbf{Lean Six Sigma}.
+\end{cvitems}
+
+% ---- Projets ----
+\cvsection{\faProjectDiagram}{Projets académiques}
+\begin{cvitems}
+  \item \textbf{Projet d'expertise} — API de calcul de la diversité des modèles
+        d'apprentissage automatique.
+  \item \textbf{Projet métier} — Détection de fraudes à l'aide de l'apprentissage automatique.
+\end{cvitems}
+
+% ---- Parascolaire ----
+\cvsection{\faUsers}{Vie associative}
+\cventry{Chef de cellule organisation}{Oct. 2023}{Comité INTER-INSTITUT · ENSAM}{Meknès, Maroc}
+
+\end{minipage}%
+\hfill
+{\color{accent!25}\vrule width 0.6pt}%
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\raggedright
+
+% ---- Formation ----
+\cvsection{\faGraduationCap}{Formation}
+
+{\small\bfseries\color{primary}Cycle ingénieur — Génie industriel}\par
+{\footnotesize Intelligence artificielle \& science des données}\par
+{\footnotesize\color{accent}\bfseries ENSAM Meknès}\hfill{\footnotesize\color{muted}2021 – 2025}\par
+\vspace{5pt}
+{\small\bfseries\color{primary}Classes préparatoires (CPGE)}\par
+{\footnotesize Technologie et sciences industrielles}\par
+{\footnotesize\color{accent}\bfseries CPGE Tétouan}\hfill{\footnotesize\color{muted}2019 – 2021}\par
+\vspace{5pt}
+{\small\bfseries\color{primary}Baccalauréat}\par
+{\footnotesize Sciences et technologies mécaniques}\par
+{\footnotesize\color{accent}\bfseries Lycée Moulay Youssef, Tanger}\hfill{\footnotesize\color{muted}2019}\par
+
+% ---- Compétences ----
+\cvsection{\faBrain}{Compétences}
+\chip{Machine Learning}\chip{Deep Learning}\chip{Vision par ordinateur}
+\chip{LLM \& RAG}\chip{Jumeau numérique}\chip{Méta-modélisation}
+\chip{Simulation multiphysique}\chip{Big Data}\chip{Data Mining}
+\chip{Prétraitement de données}\chip{Data Visualisation}
+\chip{Développement d'IHM}\chip{Conception mécanique}
+
+% ---- Outils ----
+\cvsection{\faCode}{Stack technique}
+\sidehead{Langages}
+\chip{Python}\chip{Java}\chip{C\#}\chip{SQL}\chip{JavaScript}\chip{HTML/CSS}\chip{\LaTeX}
+\vspace{4pt}
+\sidehead{Data \& IA}
+\chip{PyTorch}\chip{TensorFlow}\chip{Scikit-learn}\chip{LangChain}
+\chip{Hadoop / HDFS}\chip{Spark}\chip{Docker}\chip{Linux}
+\vspace{4pt}
+\sidehead{Logiciels}
+\chip{ProCast}\chip{SolidWorks}\chip{CATIA V5}\chip{Matlab}\chip{Adaptive Vision}
+\chip{Minitab}\chip{Power BI}\chip{Tableau}\chip{Excel}
+\vspace{4pt}
+\sidehead{Méthodes}
+{\footnotesize Agile · Lean \& Six Sigma · DMAIC · PDCA · SST · Maintenance industrielle ·
+Gestion de production · Planification}\par
+
+% ---- Langues ----
+\cvsection{\faLanguage}{Langues}
+\lang{Arabe — \emph{maternelle}}{5}
+\lang{Français — \emph{courant}}{4}
+\lang{Anglais — \emph{courant}}{4}
+
+\end{minipage}
+
+\end{document}
