@@ -51,7 +51,7 @@
 
 % Entrée d'expérience : {Poste}{Dates}{Organisation}{Lieu}
 \newcommand{\cventry}[4]{%
-  {\bfseries\color{primary}#1}\hfill{\small\color{muted}\faCalendar[regular]\,#2}\par
+  {\bfseries\color{primary}#1}\hfill\if\relax\detokenize{#2}\relax\else{\small\color{muted}\faCalendar[regular]\,#2}\fi\par
   {\color{accent}\bfseries\small #3}\hfill{\small\color{muted}\faMapMarker*\,#4}\par
   \vspace{1pt}}
 
@@ -98,7 +98,7 @@
   % nom, titre, accroche, contacts
   \node[anchor=north west,text=white,text width=12.3cm,align=left] at (4.4cm,4.45cm) {%
     {\fontsize{25}{28}\selectfont\bfseries Souhail \textcolor{accent!70!white}{HOUSNI}}\\[3pt]
-    {\large\color{white!85!primary} Ingénieur Arts et Métiers \textbullet{} Doctorant\,|\,IA \& Jumeau Numérique}\\[5pt]
+    {\large\color{white!85!primary} Ingénieur Arts et Métiers \textbullet{} IA \& Data Science}\\[5pt]
     {\footnotesize\color{white!78!primary}
       Ingénieur dynamique et motivé, déterminé à relever les défis qui façonneront
       l'industrie de demain. Passionné par la digitalisation industrielle, le
@@ -128,7 +128,7 @@
 % ---- Expériences ----
 \cvsection{\faBriefcase}{Expériences professionnelles}
 
-\cventry{Doctorant}{Oct. 2025 – Aujourd'hui}{AMVALOR · Arts et Métiers}{Aix-en-Provence, France}
+\cventry{Doctorant}{Oct. 2025}{AMVALOR · Arts et Métiers}{Aix-en-Provence, France}
 \begin{cvitems}
   \item Pilotage du projet de recherche \emph{« Rapid Reverse Engineering and Digital
         Remanufacturing of Casting Parts »}.
@@ -179,6 +179,8 @@
 % ---- Parascolaire ----
 \cvsection{\faUsers}{Vie associative}
 \cventry{Chef de cellule organisation}{Oct. 2023}{Comité INTER-INSTITUT · ENSAM}{Meknès, Maroc}
+\vspace{3pt}
+\cventry{Membre actif}{}{Club Musique · ENSAM}{Meknès, Maroc}
 
 \end{minipage}%
 \hfill
@@ -213,15 +215,15 @@
 % ---- Outils ----
 \cvsection{\faCode}{Stack technique}
 \sidehead{Langages}
-\chip{Python}\chip{Java}\chip{C\#}\chip{SQL}\chip{JavaScript}\chip{HTML/CSS}\chip{\LaTeX}
+\chip{Python}\chip{Java}\chip{C\#}\chip{SQL}\chip{JavaScript}\chip{HTML/CSS}\chip{\LaTeX}\par
 \vspace{4pt}
 \sidehead{Data \& IA}
 \chip{PyTorch}\chip{TensorFlow}\chip{Scikit-learn}\chip{LangChain}
-\chip{Hadoop / HDFS}\chip{Spark}\chip{Docker}\chip{Linux}
+\chip{Hadoop / HDFS}\chip{Spark}\chip{Docker}\chip{Linux}\par
 \vspace{4pt}
 \sidehead{Logiciels}
 \chip{ProCast}\chip{SolidWorks}\chip{CATIA V5}\chip{Matlab}\chip{Adaptive Vision}
-\chip{Minitab}\chip{Power BI}\chip{Tableau}\chip{Excel}
+\chip{Minitab}\chip{Power BI}\chip{Tableau}\chip{Excel}\par
 \vspace{4pt}
 \sidehead{Méthodes}
 {\footnotesize Agile · Lean \& Six Sigma · DMAIC · PDCA · SST · Maintenance industrielle ·
@@ -230,8 +232,8 @@ Gestion de production · Planification}\par
 % ---- Langues ----
 \cvsection{\faLanguage}{Langues}
 \lang{Arabe — \emph{maternelle}}{5}
-\lang{Français — \emph{courant}}{4}
-\lang{Anglais — \emph{courant}}{4}
+\lang{Français — \emph{courant}}{3}
+\lang{Anglais — \emph{courant}}{3}
 
 \end{minipage}
 
