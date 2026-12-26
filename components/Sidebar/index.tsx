@@ -128,7 +128,7 @@ const Sidebar = () => {
               width="120px"
               variants={simpleOpacity}
               as={'a'}
-              href="mailto:housni@housni.tech"
+              href="mailto:housnisouhail66@gmail.com"
               target="_blank"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}

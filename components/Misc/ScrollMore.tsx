@@ -103,7 +103,7 @@ const ScrollMore = () => {
               as="a"
               paddingY={3}
               fontFamily="monospace"
-              href="mailto:housni@housni.tech"
+              href="mailto:housnisouhail66@gmail.com"
               target="_blank"
               rel="noreferrer"
               color={emailColor}
@@ -130,7 +130,7 @@ const ScrollMore = () => {
                 marginTop: '10px',
               }}
             >
-              housni@housni.tech{' '}
+              housnisouhail66@gmail.com{' '}
             </Text>
           </motion.div>
         )}

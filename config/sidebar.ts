@@ -20,7 +20,7 @@ export const SocialMedias: SocialMedia[] = [
   },
   {
     label: 'Email',
-    href: 'mailto:housni@housni.tech',
+    href: 'mailto:housnisouhail66@gmail.com',
     icon: FaAt,
   },
 ]
